@@ -1,0 +1,331 @@
+{
+  "info": {
+    "_postman_id": "b3f9a721-39a1-46e2-b0e9-74312d8a5712",
+    "name": "Real-Time Ride Matching System API",
+    "description": "Complete Postman collection to test the Real-Time Ride Matching backend system built with .NET 9 and Clean Architecture. Includes Bearer Auth, Idempotency headers, and auto-variable population scripts.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "driverId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "riderId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "rideId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "driverAuth",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "riderAuth",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Register Driver",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "    var jsonData = pm.response.json();",
+              "    pm.collectionVariables.set(\"driverId\", jsonData.id);",
+              "    pm.collectionVariables.set(\"driverAuth\", \"Bearer driver-\" + jsonData.id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Alexander Driver\",\n  \"phone\": \"+15550192834\",\n  \"vehicleDetails\": \"Tesla Model 3 - Black (Lic: 7XYZ89)\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/drivers",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "drivers"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Update Driver Location (Before Online)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "{{driverAuth}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"latitude\": 37.7749,\n  \"longitude\": -122.4194\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/drivers/{{driverId}}/location",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "drivers",
+            "{{driverId}}",
+            "location"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. Driver Go Online",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "{{driverAuth}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "1"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/drivers/{{driverId}}/status",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "drivers",
+            "{{driverId}}",
+            "status"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Register Rider",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "    var jsonData = pm.response.json();",
+              "    pm.collectionVariables.set(\"riderId\", jsonData.id);",
+              "    pm.collectionVariables.set(\"riderAuth\", \"Bearer rider-\" + jsonData.id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Sarah Rider\",\n  \"phone\": \"+15559876543\",\n  \"email\": \"sarah.rider@example.com\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/riders",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "riders"
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. Create Ride Request",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "    var jsonData = pm.response.json();",
+              "    pm.collectionVariables.set(\"rideId\", jsonData.id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "{{riderAuth}}"
+          },
+          {
+            "key": "X-Idempotency-Key",
+            "value": "req-ride-unique-001"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"riderId\": \"{{riderId}}\",\n  \"pickupLatitude\": 37.7750,\n  \"pickupLongitude\": -122.4195,\n  \"dropoffLatitude\": 37.7850,\n  \"dropoffLongitude\": -122.4095\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/rides",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "rides"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6. Get Ride Status",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{riderAuth}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/rides/{{rideId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "rides",
+            "{{rideId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "7. Driver Accept Ride",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "{{driverAuth}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"driverId\": \"{{driverId}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/rides/{{rideId}}/accept",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "rides",
+            "{{rideId}}",
+            "accept"
+          ]
+        }
+      }
+    },
+    {
+      "name": "8. Driver Complete Ride",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "{{driverAuth}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"driverId\": \"{{driverId}}\",\n  \"finalFare\": 21.50\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/rides/{{rideId}}/complete",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "rides",
+            "{{rideId}}",
+            "complete"
+          ]
+        }
+      }
+    }
+  ]
+}
