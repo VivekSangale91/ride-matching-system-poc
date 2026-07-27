@@ -2,8 +2,8 @@
 
 [![Framework](https://img.shields.io/badge/.NET-9.0-512BD4?style=for-the-badge&logo=dotnet)](https://dotnet.microsoft.com/download/dotnet/9.0)
 [![Language](https://img.shields.io/badge/C%23-13.0-239120?style=for-the-badge&logo=c-sharp)](https://docs.microsoft.com/en-us/dotnet/csharp/)
-[![Architecture](https://img.shields.io/badge/Architecture-Clean Architecture-blue?style=for-the-badge)](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
-[![Security](https://img.shields.io/badge/Security-OWASP Top 10-red?style=for-the-badge)](https://owasp.org/www-project-api-security/)
+[![Architecture](https://img.shields.io/badge/Architecture-Clean%20Architecture-blue?style=for-the-badge)](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
+[![Security](https://img.shields.io/badge/Security-OWASP%20Top%2010-red?style=for-the-badge)](https://owasp.org/www-project-api-security/)
 [![Tests](https://img.shields.io/badge/Tests-76%2F76%20Passed%20(100%25)-brightgreen?style=for-the-badge)](https://github.com/)
 
 A clean, scalable, production-minded backend platform for real-time ride matching, geospatial driver telemetry tracking, atomic concurrency control, and state management built with **.NET 9**, **Clean Architecture**, **MediatR / CQRS**, **Domain-Driven Design (DDD)**, and **OWASP API Security Top 10 Safeguards**.
@@ -257,7 +257,7 @@ For multi-region production scaling across multi-node Kubernetes clusters:
 
 ## 📚 Documentation Index
 
-- 📄 **[SWAGGER_TESTING_GUIDE.md](file:///d:/Projects/POC/Assignment/SWAGGER_TESTING_GUIDE.md)** — Step-by-step Swagger testing handbook with sample JSON payloads.
-- 📄 **[PROJECT_DEMO_AND_ARCHITECTURE_GUIDE.md](file:///d:/Projects/POC/Assignment/PROJECT_DEMO_AND_ARCHITECTURE_GUIDE.md)** — Presentation guide, security deep-dive, Haversine math, and defensive 10-Q&A interview cheat sheet.
-- 📄 **[WHAT_IS_IMPLEMENTED.md](file:///d:/Projects/POC/Assignment/WHAT_IS_IMPLEMENTED.md)** — Complete implementation blueprint, database ER diagram, and OWASP security matrix.
-- 📄 **[IMPLEMENTATION_VS_PLAN_COMPARISON.md](file:///d:/Projects/POC/Assignment/IMPLEMENTATION_VS_PLAN_COMPARISON.md)** — Exhaustive Plan vs Implementation comparison report.
+- 📄 **[SWAGGER_TESTING_GUIDE.md](SWAGGER_TESTING_GUIDE.md)** — Step-by-step Swagger testing handbook with sample JSON payloads.
+- 📄 **[PROJECT_DEMO_AND_ARCHITECTURE_GUIDE.md](PROJECT_DEMO_AND_ARCHITECTURE_GUIDE.md)** — Presentation guide, security deep-dive, Haversine math, and defensive 10-Q&A interview cheat sheet.
+- 📄 **[WHAT_IS_IMPLEMENTED.md](WHAT_IS_IMPLEMENTED.md)** — Complete implementation blueprint, database ER diagram, and OWASP security matrix.
+- 📄 **[IMPLEMENTATION_VS_PLAN_COMPARISON.md](IMPLEMENTATION_VS_PLAN_COMPARISON.md)** — Exhaustive Plan vs Implementation comparison report.
