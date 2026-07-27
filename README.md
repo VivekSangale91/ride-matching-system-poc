@@ -29,21 +29,21 @@ The system strictly adheres to **Clean Architecture** principles, enforcing sepa
 
 ```mermaid
 graph TD
-    Client [Rider & Driver Clients / Swagger UI] --> SecurityMiddleware [Security Headers, Rate Limiting & Idempotency Middleware]
+   Client["Rider and Driver Clients / Swagger UI"] --> SecurityMiddleware["Security Headers, Rate Limiting and Idempotency Middleware"]
     
-    subgraph Web API (.NET 9 Clean Architecture)
-        SecurityMiddleware --> API [Presentation Layer - REST Controllers]
-        API --> Auth [Bearer Authentication & BOLA Authorization]
-        Auth --> MediatR [Application Layer - CQRS Commands/Queries & FluentValidation]
+   subgraph WebAPI["Web API (.NET 9 Clean Architecture)"]
+      SecurityMiddleware --> API["Presentation Layer - REST Controllers"]
+      API --> Auth["Bearer Authentication and BOLA Authorization"]
+      Auth --> MediatR["Application Layer - CQRS Commands/Queries and FluentValidation"]
         
-        MediatR --> SpatialStore [Geospatial Index / Haversine Engine]
-        MediatR --> Engine [Real-Time Driver Matching Engine]
-        Engine --> MutexLock [Atomic Driver Mutex Locker]
-        Engine --> ChannelQueue [System.Threading.Channels Pipeline]
-        ChannelQueue --> BackgroundWorker [RideMatchingBackgroundWorker Hosted Service]
+      MediatR --> SpatialStore["Geospatial Index / Haversine Engine"]
+      MediatR --> Engine["Real-Time Driver Matching Engine"]
+      Engine --> MutexLock["Atomic Driver Mutex Locker"]
+      Engine --> ChannelQueue["System.Threading.Channels Pipeline"]
+      ChannelQueue --> BackgroundWorker["RideMatchingBackgroundWorker Hosted Service"]
         
-        MediatR --> Persistence [Infrastructure Layer - EF Core 9 / ApplicationDbContext]
-        Persistence --> SQLite [(SQLite Relational Database)]
+      MediatR --> Persistence["Infrastructure Layer - EF Core 9 / ApplicationDbContext"]
+      Persistence --> SQLite[("SQLite Relational Database")]
     end
 ```
 
